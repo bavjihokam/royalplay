@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #101318;
+  color: #ffffff;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101318;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d3849;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4d63;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer components {
+  .rp-card {
+    @apply bg-rp-card border border-rp-border rounded-2xl shadow-rp-card;
+  }
+  .rp-surface {
+    @apply bg-rp-surface border border-rp-border rounded-2xl;
+  }
+  .rp-input {
+    @apply w-full rounded-xl bg-rp-bg border border-rp-border px-3.5 py-2.5 text-sm text-white placeholder:text-rp-muted focus:outline-none focus:border-rp-green focus:ring-1 focus:ring-rp-green transition;
+  }
+  .rp-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rp-green hover:bg-rp-greenDark text-[#06140E] font-semibold text-sm px-4 py-2.5 transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .rp-btn-blue {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rp-blue hover:bg-rp-blueDark text-white font-semibold text-sm px-4 py-2.5 transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .rp-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rp-surface hover:bg-rp-cardHover border border-rp-border text-white font-medium text-sm px-4 py-2.5 transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+}
